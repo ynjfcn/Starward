@@ -18,7 +18,7 @@
 
         <sfb:AppBackground x:Name="AppBackground" CurrentGameId="{x:Bind CurrentGameId}" />
 
-        <Rectangle
+        <!-- <Rectangle
             Width="200"
             HorizontalAlignment="Right"
             VerticalAlignment="Stretch"
@@ -34,7 +34,7 @@
 
                 </LinearGradientBrush>
             </Rectangle.Fill>
-        </Rectangle>
+        </Rectangle> -->
 
 
         <Border Width="56"
