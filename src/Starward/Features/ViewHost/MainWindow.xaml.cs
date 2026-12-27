@@ -55,9 +55,9 @@ public sealed partial class MainWindow : WindowBase
         WTSRegisterSessionNotification(WindowHandle, 0);
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
+            presenter.IsMaximizable = false;
+            presenter.IsResizable = false;
             presenter.SetBorderAndTitleBar(true, false);
-            //presenter.IsMaximizable = false;
-            //presenter.IsResizable = false;
         }
     }
 
