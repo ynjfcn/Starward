@@ -247,20 +247,20 @@ jobs:
         prerelease: true
         files: publish/release/package/*
 
-    - name: Setup ossutil
-      run: |
-        Invoke-WebRequest https://gosspublic.alicdn.com/ossutil/v2/2.3.0/ossutil-2.3.0-windows-amd64.zip -OutFile ${{runner.temp}}/ossutil.zip
-        Expand-Archive -Path ${{runner.temp}}/ossutil.zip -DestinationPath ${{runner.temp}}
-        Move-Item -Path ${{runner.temp}}/ossutil-2.3.0-windows-amd64/ossutil.exe -Destination C:/Windows/System32/ossutil.exe -Force
+    # - name: Setup ossutil
+    #   run: |
+    #     Invoke-WebRequest https://gosspublic.alicdn.com/ossutil/v2/2.3.0/ossutil-2.3.0-windows-amd64.zip -OutFile ${{runner.temp}}/ossutil.zip
+    #     Expand-Archive -Path ${{runner.temp}}/ossutil.zip -DestinationPath ${{runner.temp}}
+    #     Move-Item -Path ${{runner.temp}}/ossutil-2.3.0-windows-amd64/ossutil.exe -Destination C:/Windows/System32/ossutil.exe -Force
 
-    - name: Upload to OSS
-      run: |
-        ossutil cp ./publish/release/ oss://starward-static/release/ -r -f -j 20
-        ossutil cp ./publish/release/version/ oss://starward-static/release/version/ -r -f --content-type "application/json" --cache-control "public, s-maxage=2592000"
-      env:
-        OSS_ACCESS_KEY_ID: ${{ secrets.ACCESS_KEY_ID }}
-        OSS_ACCESS_KEY_SECRET: ${{ secrets.ACCESS_KEY_SECRET }}
-        OSS_REGION: ${{ secrets.OSS_REGION }}
+    # - name: Upload to OSS
+    #   run: |
+    #     ossutil cp ./publish/release/ oss://starward-static/release/ -r -f -j 20
+    #     ossutil cp ./publish/release/version/ oss://starward-static/release/version/ -r -f --content-type "application/json" --cache-control "public, s-maxage=2592000"
+    #   env:
+    #     OSS_ACCESS_KEY_ID: ${{ secrets.ACCESS_KEY_ID }}
+    #     OSS_ACCESS_KEY_SECRET: ${{ secrets.ACCESS_KEY_SECRET }}
+    #     OSS_REGION: ${{ secrets.OSS_REGION }}
 
 
   release-metadata:
