@@ -39,31 +39,22 @@
             Spacing="0">
 
             <!-- 最小化 -->
-            <Button Width="46"
-                    Height="{x:Bind ButtonHeight, Mode=OneWay}" 
-                    MinWidth="0"
+            <Button Width="{x:Bind TitleBarButtonSize, Mode=OneWay}"
+                    Height="{x:Bind TitleBarButtonSize, Mode=OneWay}" 
                     Padding="0"
-                    FontSize="18"
                     Background="Transparent"
                     BorderThickness="0"
-                    Click="OnMinimizeClick">
-                <FontIcon Glyph="&#xE921;"
-                          FontFamily="Segoe MDL2 Assets"
-                          FontSize="10"/>
+                    Click="OnMinimizeClick" ToolTipService.ToolTip="最小化" ToolTipService.Placement="Bottom">
+                <FontIcon Glyph="&#xE921;" FontSize="10"/>
             </Button>
 
             <!-- 关闭 -->
-            <Button Width="46"
-                    Height="{x:Bind ButtonHeight, Mode=OneWay}" 
-                    MinWidth="0"
-                    Padding="0"
-                    FontSize="20"
+            <Button Width="{x:Bind TitleBarButtonSize, Mode=OneWay}"
+                    Height="{x:Bind TitleBarButtonSize, Mode=OneWay}" 
                     Background="Transparent"
                     BorderThickness="0"
-                    Click="OnWindowCloseClick">
-                <FontIcon Glyph="&#xE8BB;"
-                          FontFamily="Segoe MDL2 Assets"
-                          FontSize="10"/>
+                    Click="OnWindowCloseClick" ToolTipService.ToolTip="关闭" ToolTipService.Placement="Bottom">
+                <FontIcon Glyph="&#xE8BB;" FontSize="10"/>
             </Button>
         </StackPanel>
 

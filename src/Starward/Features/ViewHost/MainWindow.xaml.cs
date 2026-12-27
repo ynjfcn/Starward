@@ -1,8 +1,10 @@
 ﻿﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
+using Microsoft.UI.Input;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using Starward.Features.Background;
 using Starward.Features.GameLauncher;
 using Starward.Features.Overlay;
@@ -12,6 +14,7 @@ using System.ComponentModel;
 using System.Numerics.Colors;
 using System.Runtime.InteropServices;
 using Vanara.PInvoke;
+using Windows.Foundation;
 using Windows.Graphics;
 using WinRT.Interop;
 
@@ -37,7 +40,8 @@ public sealed partial class MainWindow : WindowBase
         WeakReferenceMessenger.Default.Register<GameStartedMessage>(this, OnGameStarted);
     }
 
-    public int ButtonHeight { get; set; } = 48;
+    public int TitleBarButtonSize { get; set; } = 48;
+    private InputNonClientPointerSource _nonClientPointerSource;
 
     private void InitializeMainWindow()
     {
@@ -49,8 +53,9 @@ public sealed partial class MainWindow : WindowBase
         Content.KeyDown += Content_KeyDown;
         CenterInScreen(1200, 676);
         AdaptTitleBarButtonColorToActuallTheme();
-        ButtonHeight = (int)(48 * UIScale);
-        SetDragRectangles(new RectInt32(0, 0, 100000, (int)(48 * UIScale)));
+        int _Height = (int)(48 * UIScale);
+        TitleBarButtonSize = _Height;
+        SetDragRectangles(new RectInt32(0, 0, 100000, _Height));
         SetIcon();
         WTSRegisterSessionNotification(WindowHandle, 0);
         if (AppWindow.Presenter is OverlappedPresenter presenter)
@@ -59,6 +64,51 @@ public sealed partial class MainWindow : WindowBase
             presenter.IsResizable = false;
             presenter.SetBorderAndTitleBar(true, false);
         }
+
+        _nonClientPointerSource = InputNonClientPointerSource.GetForWindowId(AppWindow.Id);
+        WindowButtons.Loaded += WindowButtons_Loaded;
+        WindowButtons.SizeChanged += WindowButtons_SizeChanged;
+    }
+
+    private void WindowButtons_Loaded(object sender, RoutedEventArgs e)
+    {
+        UpdateTitleBarRegions();
+    }
+
+    private void WindowButtons_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        UpdateTitleBarRegions();
+    }
+
+    private void UpdateTitleBarRegions()
+    {
+        if (WindowButtons.XamlRoot == null) return;
+
+        double scale = WindowButtons.XamlRoot.RasterizationScale;
+
+        GeneralTransform transform = WindowButtons.TransformToVisual(null);
+
+        Rect bounds = transform.TransformBounds(
+            new Rect(
+                0,
+                0,
+                WindowButtons.ActualWidth,
+                WindowButtons.ActualHeight
+            )
+        );
+
+        RectInt32 buttonRect = new()
+        {
+            X = (int)Math.Round(bounds.X * scale),
+            Y = (int)Math.Round(bounds.Y * scale),
+            Width = (int)Math.Round(bounds.Width * scale),
+            Height = (int)Math.Round(bounds.Height * scale)
+        };
+
+        _nonClientPointerSource.SetRegionRects(
+            NonClientRegionKind.Passthrough,
+            [buttonRect]
+        );
     }
 
     private void OnMinimizeClick(object sender, RoutedEventArgs e)
