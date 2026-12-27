@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
@@ -9,9 +9,11 @@ using Starward.Features.Overlay;
 using Starward.Features.Screenshot;
 using System;
 using System.ComponentModel;
+using System.Numerics.Colors;
 using System.Runtime.InteropServices;
 using Vanara.PInvoke;
 using Windows.Graphics;
+using WinRT.Interop;
 
 
 namespace Starward.Features.ViewHost;
@@ -35,28 +37,42 @@ public sealed partial class MainWindow : WindowBase
         WeakReferenceMessenger.Default.Register<GameStartedMessage>(this, OnGameStarted);
     }
 
-
+    public int ButtonHeight { get; set; } = 48;
 
     private void InitializeMainWindow()
     {
         Title = "Starward";
-        AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
-        AppWindow.TitleBar.IconShowOptions = IconShowOptions.ShowIconAndSystemMenu;
-        AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
+        //AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
+        //AppWindow.TitleBar.IconShowOptions = IconShowOptions.ShowIconAndSystemMenu;
+        //AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
         AppWindow.Closing += AppWindow_Closing;
         Content.KeyDown += Content_KeyDown;
         CenterInScreen(1200, 676);
         AdaptTitleBarButtonColorToActuallTheme();
+        ButtonHeight = (int)(48 * UIScale);
         SetDragRectangles(new RectInt32(0, 0, 100000, (int)(48 * UIScale)));
         SetIcon();
         WTSRegisterSessionNotification(WindowHandle, 0);
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
-            presenter.IsMaximizable = false;
-            presenter.IsResizable = false;
+            presenter.SetBorderAndTitleBar(true, false);
+            //presenter.IsMaximizable = false;
+            //presenter.IsResizable = false;
         }
     }
 
+    private void OnMinimizeClick(object sender, RoutedEventArgs e)
+    {
+        if (AppWindow.Presenter is OverlappedPresenter presenter)
+        {
+            presenter.Minimize();
+        }
+    }
+
+    private void OnWindowCloseClick(object sender, RoutedEventArgs e)
+    {
+        HandleWindowClose();
+    }
 
 
     public override void Show()
@@ -68,7 +84,6 @@ public sealed partial class MainWindow : WindowBase
         }
         base.Show();
     }
-
 
 
     public void ShowByGamepad()
@@ -94,12 +109,10 @@ public sealed partial class MainWindow : WindowBase
     }
 
 
-
-    private async void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)
+    private async void HandleWindowClose()
     {
         try
         {
-            args.Cancel = true;
             MainWindowCloseOption option = AppConfig.CloseWindowOption;
             if (option is not MainWindowCloseOption.Hide and not MainWindowCloseOption.Exit)
             {
@@ -132,6 +145,15 @@ public sealed partial class MainWindow : WindowBase
     }
 
 
+    private async void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)
+    {
+        try
+        {
+            args.Cancel = true;
+            HandleWindowClose();
+        }
+        catch { }
+    }
 
     private void OnAccentColorChanged(object _, AccentColorChangedMessage __)
     {

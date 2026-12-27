@@ -30,6 +30,43 @@
             </mxi:Interaction.Behaviors>
         </StackPanel>
 
+        <StackPanel
+            x:Name="WindowButtons"
+            Orientation="Horizontal"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Height="48"
+            Spacing="0">
+
+            <!-- 最小化 -->
+            <Button Width="46"
+                    Height="{x:Bind ButtonHeight, Mode=OneWay}" 
+                    MinWidth="0"
+                    Padding="0"
+                    FontSize="18"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="OnMinimizeClick">
+                <FontIcon Glyph="&#xE921;"
+                          FontFamily="Segoe MDL2 Assets"
+                          FontSize="10"/>
+            </Button>
+
+            <!-- 关闭 -->
+            <Button Width="46"
+                    Height="{x:Bind ButtonHeight, Mode=OneWay}" 
+                    MinWidth="0"
+                    Padding="0"
+                    FontSize="20"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="OnWindowCloseClick">
+                <FontIcon Glyph="&#xE8BB;"
+                          FontFamily="Segoe MDL2 Assets"
+                          FontSize="10"/>
+            </Button>
+        </StackPanel>
+
     </Grid>
 
 </sf:WindowBase>
