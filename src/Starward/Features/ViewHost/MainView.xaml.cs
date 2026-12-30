@@ -135,6 +135,12 @@ public sealed partial class MainView : UserControl
                 gameId = new GameId(id, GameBiz.bh3_global);
             }
         }
+
+        if (CurrentGameId == gameId || MainView_Frame.Content is SettingPage)
+        {
+            NavigateTo(typeof(GameLauncherPage));
+        }
+
         CurrentGameId = gameId;
         var newConfig = LauncherConfigModel.FromId(icon.LauncherId);
         if (CurrentLauncherConfig != newConfig)
